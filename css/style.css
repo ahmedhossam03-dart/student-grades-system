@@ -1,0 +1,279 @@
+/* ==========================================================
+   نظام إدارة النتائج — التنسيق الخاص
+   يُحمَّل بعد Bootstrap، ويعتمد على متغيرات الألوان أدناه
+   ========================================================== */
+
+:root {
+  --ink: #14293a;
+  --muted: #5b6b7a;
+  --bg: #e9eff3;
+  --paper: #ffffff;
+  --line: #d3dce3;
+  --teal: #0f6b63;
+  --teal-dark: #0b524c;
+  --amber: #b45309;
+  --amber-dark: #92400e;
+  --amber-soft: #fef3e2;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+/* ---------- الترويسة ---------- */
+.page-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 2rem 0 1.75rem;
+}
+
+.page-title {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: #c3d1dc;
+  font-size: 1rem;
+}
+
+/* ---------- الورقة (الحاوية الأساسية) ---------- */
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+.sheet-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- حقول الإدخال ---------- */
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.form-control {
+  border-color: #b9c6d0;
+  padding: 0.6rem 0.8rem;
+}
+
+.form-control:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 0.2rem rgba(15, 107, 99, 0.2);
+}
+
+/* ---------- الأزرار ---------- */
+.btn {
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: 5px;
+}
+
+.btn-teal {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.btn-teal:hover,
+.btn-teal:focus-visible {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: #fff;
+}
+
+.btn-amber {
+  background: #fff;
+  border: 2px solid var(--amber);
+  color: var(--amber-dark);
+}
+
+.btn-amber:hover,
+.btn-amber:focus-visible {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- صندوق الأخطاء (أحمر، يختفي وهو فارغ) ---------- */
+.error-box {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #f1b5af;
+  border-right: 4px solid var(--danger);
+  border-radius: 5px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.error-box:empty {
+  display: none;
+}
+
+/* ---------- قائمة الطلاب ---------- */
+.count-pill {
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 1.8rem;
+  text-align: center;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+}
+
+.students-box {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.students-box:empty::before,
+.report-box:empty::before {
+  display: block;
+  color: var(--muted);
+  padding: 0.5rem 0;
+}
+
+.students-box:empty::before {
+  content: "لم تتم إضافة أي طالب بعد. املأ البيانات واضغط «إضافة طالب».";
+}
+
+.report-box:empty::before {
+  content: "سيظهر هنا تقرير اللجنة بعد الضغط على «تفعيل لجنة الرأفة».";
+}
+
+.student-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding: 0.7rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.student-row:last-child {
+  border-bottom: 0;
+}
+
+.student-name {
+  font-weight: 600;
+}
+
+.student-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- التقرير النهائي ---------- */
+.report-box:not(:empty) {
+  background: var(--amber-soft);
+  border: 1px solid #f0d3a6;
+  border-right: 5px solid var(--amber);
+  border-radius: 5px;
+  padding: 1.25rem;
+}
+
+.report-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--amber-dark);
+  margin: 0 0 1rem;
+}
+
+.report-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.report-stats dt {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.report-stats dd {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.report-subheading {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.report-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.report-list li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed #e3c590;
+}
+
+.report-list li:last-child {
+  border-bottom: 0;
+}
+
+.report-note {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ---------- الشاشات الصغيرة ---------- */
+@media (max-width: 575.98px) {
+  .sheet {
+    padding: 1.1rem;
+  }
+
+  .page-header {
+    padding: 1.5rem 0 1.25rem;
+  }
+
+  .report-stats dd {
+    font-size: 1.6rem;
+  }
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
